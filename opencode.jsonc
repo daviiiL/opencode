@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    "opencode-mem@latest",
+    "superpowers@git+https://github.com/obra/superpowers.git",
+    "@rizal72/oc-git"
+  ],
+  "websearch": {
+    "provider": "claude-agent"
+  }
+}
