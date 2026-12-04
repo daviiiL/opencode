@@ -8,5 +8,17 @@
     "scrollbar": false,
     "thinking": "hide"
   },
-  "animations": true
+  "animations": true,
+  "prompt": {
+    "editor": true
+  },
+  "plugins": [
+    {
+      "package": "@leohenon/opencode-vim-plugin",
+      "options": {
+        "enabled": true,
+        "indicator": true
+      }
+    }
+  ]
 }

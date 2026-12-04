@@ -567,5 +567,7 @@
     "relatedThreshold": 0.75,
     // Also effective when memory.defaultScope is "all-projects".
     "crossProject": false
-  }
+  },
+  "opencodeProvider": "claude-agent",
+  "opencodeModel": "haiku"
 }
