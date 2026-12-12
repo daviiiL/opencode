@@ -3,7 +3,8 @@
   "plugins": [
     "opencode-mem@latest",
     "superpowers@git+https://github.com/obra/superpowers.git",
-    "@rizal72/oc-git"
+    "@rizal72/oc-git",
+    "github:ayghri/i-have-adhd"
   ],
   "websearch": {
     "provider": "claude-agent"

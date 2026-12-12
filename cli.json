@@ -1,5 +1,9 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    // "name": "minima",
+    "mode": "dark"
+  },
   "diffs": {
     "wrap": "word"
   },
@@ -16,7 +20,7 @@
     {
       "package": "@leohenon/opencode-vim-plugin",
       "options": {
-        "enabled": true,
+        "enabled": false,
         "indicator": true
       }
     }

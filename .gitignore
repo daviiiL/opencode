@@ -10,6 +10,9 @@
 # Keep secrets out of tracked files: use {env:VAR} or {file:~/.secrets/x}
 # substitution in config instead of literal API keys.
 
+# AGENTS.md is excluded by the global git ignore; track it here
+!AGENTS.md
+
 # --- Secrets / machine-local -------------------------------------------------
 # service.json holds the local server password
 service.json
