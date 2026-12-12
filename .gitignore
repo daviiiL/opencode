@@ -1,11 +1,7 @@
 # OpenCode global config (~/.config/opencode)
 #
-# Synced (tracked):
-#   opencode.json(c)      main config (plugins, providers, MCP, permissions...)
-#   cli.json / tui.json   CLI / TUI preferences
-#   opencode-mem.jsonc    opencode-mem plugin config
-#   AGENTS.md             global instructions
-#   agents/ commands/ modes/ skills/ plugins/ tools/ themes/
+# Tracked files: see the table in README.md.
+# New config dirs (agents/, skills/, plugins/, tools/) are tracked by default.
 #
 # Keep secrets out of tracked files: use {env:VAR} or {file:~/.secrets/x}
 # substitution in config instead of literal API keys.
