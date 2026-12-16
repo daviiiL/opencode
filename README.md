@@ -45,7 +45,8 @@ Step 1 is manual. `/bootstrap` runs steps 2-5.
 
    - `opencode.jsonc`: `opencode-mem@latest`,
      `superpowers@git+https://github.com/obra/superpowers.git`,
-     `@rizal72/oc-git`, `github:ayghri/i-have-adhd`
+     `@rizal72/oc-git`, `github:ayghri/i-have-adhd`,
+     `@slkiser/opencode-quota`
    - `cli.json`: `@leohenon/opencode-vim-plugin`
 
    Run `opencode plugin check`. On failure: `opencode plugin add <spec>`.

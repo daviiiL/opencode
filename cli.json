@@ -13,6 +13,9 @@
     "thinking": "hide"
   },
   "animations": true,
+  "keybinds": {
+    "session.tab.close": ["alt+w", "<leader>w"]
+  },
   "prompt": {
     "editor": true
   },
