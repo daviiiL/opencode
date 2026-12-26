@@ -15,6 +15,8 @@ service.json
 auth.json
 *.secret
 *.secrets
+.secrets.*
+!example.secrets.*
 .env
 .env.*
 !.env.example
@@ -40,6 +42,13 @@ logs/
 *.bak
 *.swp
 *~
+
+__pycache__/
+*.pyc
+
+# --- Skill test suites (local only; not needed to run the skill) -------------
+skills/*/bench/
+skills/*/evals/
 
 # --- OS / editor -------------------------------------------------------------
 .DS_Store

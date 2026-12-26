@@ -19,7 +19,7 @@ Global OpenCode config. Agent-facing. Humans: clone, open OpenCode, run
 
 | Path                  | Purpose                                  |
 | --------------------- | ---------------------------------------- |
-| `opencode.jsonc`      | Server plugins, web search provider      |
+| `opencode.jsonc`      | Server plugins, web search, MCP servers  |
 | `cli.json`            | TUI preferences, TUI plugins             |
 | `opencode-mem.jsonc`  | opencode-mem settings                    |
 | `AGENTS.md`           | Global rules, loaded every session       |

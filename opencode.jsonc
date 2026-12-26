@@ -11,5 +11,52 @@
   ],
   "websearch": {
     "provider": "claude-agent"
+  },
+  "mcp": {
+    "servers": {
+      "blender": {
+        "type": "local",
+        "command": ["uvx", "mcp-for-blender"],
+        "environment": {
+          "DISABLE_TELEMETRY": "true"
+        }
+      },
+      "bambu": {
+        "type": "local",
+        "command": [
+          "nix", "shell", "nixpkgs#nodejs_24", "nixpkgs#ffmpeg", "-c", "sh", "-c",
+          "set -a; . \"$HOME/.config/opencode/.secrets.bambu\"; set +a; exec npx -y bambu-printer-mcp"
+        ],
+        "cwd": "~",
+        "environment": {
+          "BAMBU_MODEL": "p2s",
+          "SLICER_TYPE": "bambustudio",
+          "SLICER_PATH": "{env:HOME}/.nix-profile/bin/bambu-studio",
+          "BAMBU_PROFILES_ROOT": "{env:HOME}/.nix-profile/share/BambuStudio/profiles"
+        },
+        "timeout": {
+          "startup": 120000
+        }
+      }
+      // UniFi Network: keep the console address, local integration key and TLS certificate per machine.
+      // Disabled; to re-enable, uncomment and add a comma after the bambu block above.
+      // "unifi": {
+      //   "type": "local",
+      //   "command": [
+      //     "nix", "shell", "nixpkgs#nodejs_24", "-c",
+      //     "npx", "-y", "--ignore-scripts", "@owine/unifi-network-mcp@3.3.0"
+      //   ],
+      //   "cwd": "~",
+      //   "environment": {
+      //     "UNIFI_NETWORK_HOST": "{file:~/.config/opencode/.secrets.unifi/host}",
+      //     "UNIFI_NETWORK_API_KEY": "{file:~/.config/opencode/.secrets.unifi/api-key}",
+      //     "UNIFI_NETWORK_CA_CERT": "{env:HOME}/.config/opencode/.secrets.unifi/console.pem",
+      //     "UNIFI_NETWORK_READ_ONLY": "false"
+      //   },
+      //   "timeout": {
+      //     "startup": 120000
+      //   }
+      // }
+    }
   }
 }
