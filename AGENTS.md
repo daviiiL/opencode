@@ -1,6 +1,8 @@
 # Global rules
 
 - Never commit or push without the user's confirmation.
+- Do not add code comments unless the code is absolutely confusing for devs
+  to read without one.
 - In OpenCode config files, never write literal secrets. Use `{env:VAR}` or
   `{file:~/.secrets/x}`.
 
