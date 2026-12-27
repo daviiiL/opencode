@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Guide</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:165px}
+body{margin:0;background:#131819;color:#c9d3d0;font:18px/1.72 system-ui;--mint:#94e0c1;--line:#35423f;--dim:#a6b8b2}
+header{position:sticky;top:0;z-index:3;background:#161e1e;border-bottom:1px solid var(--line);font-size:15px}
+nav{max-width:1040px;margin:auto;padding:14px 24px}
+.top,.actions,.bottom{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.actions{margin-top:12px;justify-content:start}
+select{cursor:pointer;color:inherit;font:inherit;padding:6px 12px;border:1px solid #4a6059;border-radius:7px;background:#1d2926;max-width:100%}
+a:hover{color:white}output,small,a,code{color:var(--mint)}
+.layout{display:grid;grid-template-columns:minmax(0,710px) minmax(260px,1fr);gap:24px;max-width:1040px;margin:auto;align-items:start}
+.list{position:sticky;top:calc(var(--bar,130px) + 24px);max-height:calc(100dvh - var(--bar,130px) - 48px);overflow:auto;margin:58px 16px 0 0;border-left:1px solid var(--line);padding:0 18px;font:15px/1.55 system-ui}
+.list h2{margin:0;font-size:20px}.list p{color:var(--dim);font-size:14px}
+.list h3{font-size:15px;color:var(--dim);margin:18px 0 6px}.item{display:flex;gap:12px;align-items:center;padding:7px 0}
+.item a{text-decoration:none;flex:1;color:#e2e9e6}.item a:hover{text-decoration:underline}.item a[aria-current]{color:var(--mint);font-weight:bold}
+label{cursor:pointer;display:flex;align-items:center;gap:9px;color:#eef6f2}input{margin:0;accent-color:var(--mint);width:19px;height:19px;flex:none;cursor:pointer}
+#read{min-width:92px;text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:3px;background:#263431;border:0;accent-color:var(--mint)}progress::-moz-progress-bar{background:var(--mint)}
+progress::-webkit-progress-bar{background:#263431}progress::-webkit-progress-value{background:var(--mint)}
+main{max-width:710px;padding:58px 24px 30px;margin:auto}h1,h2,h3,b{color:#edf4f1}h1,h2,h3{line-height:1.22;letter-spacing:-.025em}
+.notes{max-width:710px;width:100%;padding:0 24px 14vh;margin:auto;grid-column:1}
+.notes h2{margin-top:16px}.notes p{margin:8px 0 16px}
+textarea{display:block;width:100%;font:16px/1.6 monospace;background:#1e2927;color:inherit;border:1px solid #496158;padding:14px;border-radius:6px;resize:vertical}
+#noteStatus{font-size:15px}#noteStatus.error{color:#ffbc98}
+#preview{white-space:pre-wrap}#preview blockquote{border-left:2px solid var(--mint);padding-left:16px;margin-left:0}
+@media(min-width:851px) and (min-height:441px){.list{grid-column:2;grid-row:1/3}}
+h1{font-size:clamp(32px,5vw,44px);margin:12px 0 22px}h2{font-size:24px;margin:46px 0 16px}h3{font-size:19px;margin:30px 0 8px}
+li{padding:0 0 14px 7px}ol,ul{padding-left:24px}li::marker{color:var(--mint)}b{font-weight:600}
+code,pre{font: .91em/1.7 monospace;overflow-wrap:anywhere}pre{padding:16px;background:#1e2927;white-space:pre-wrap;border-radius:6px}
+.check{border-left:3px solid var(--mint);padding-left:18px;margin:40px 0}
+.bottom{margin-top:48px;border-top:1px solid var(--line);padding-top:24px;font-size:16px}
+.bottom a{text-decoration:none}.bottom a:last-child{margin-left:auto;text-align:right}
+#save{font-size:14px}#count{margin-left:auto}
+body{overflow-wrap:anywhere}select{min-width:0}#jump{max-width:55%}.actions label,output{flex:none}
+#save{margin-top:6px;color:#ffbc98}.bottom a[rel=prev]:only-child{margin:0;text-align:left}
+@media(max-width:850px),(max-height:440px){
+ .layout{display:block}main{padding:36px 24px}
+ .list{position:static;max-height:none;overflow:visible;border:0;border-top:1px solid var(--line);margin:auto;max-width:710px;padding:24px}}
+@media(max-width:670px){nav{padding:10px 14px}.top,.actions{gap:8px;flex-wrap:wrap}header{font-size:14px}.top select{max-width:64%}#jump{width:100%;max-width:100%}body{font-size:17px}.bottom{flex-wrap:wrap}}
+@media(max-height:440px){nav{padding-block:4px}.actions{margin-top:4px}}
+</style></head><body>
+<header><nav aria-label="Guide navigation">
+<div class="top"><select id="phase" aria-label="Phase"></select><span id="read">0% scrolled</span></div>
+<div class="actions"><select id="jump" aria-label="Step"></select>
+<label><input type="checkbox" id="complete">Step done</label>
+<output id="count">Checklist</output></div>
+<div id="save" role="status" hidden></div></nav><progress id="scroll" max="100" value="0" aria-label="Current page scroll percentage"></progress></header>
+<div class="layout">
+<main><small id="position"></small><h1 id="title" tabindex="-1"></h1><article></article><div class="bottom"></div></main>
+<aside class="list" aria-label="Checklist"><h2>Checklist</h2><div id="items"></div></aside>
+<section class="notes">
+<h2><label for="notes">Shared notes</label></h2>
+<p id="privacy">One Markdown note for every step in this guide, saved in this browser. Keep passwords, tokens and personal data out.</p>
+<textarea id="notes" rows="6" aria-describedby="privacy noteStatus" autocomplete="off" spellcheck="false"></textarea>
+<output id="noteStatus"></output>
+<h3>Preview</h3><div id="preview"></div>
+</section>
+</div>
+<noscript>Enable JavaScript to read the guide and use its checklist.</noscript>
+<script>
+'use strict';
+const guide = __GUIDE_DATA__;
+const $ = id => document.getElementById(id);
+function element(tag, text, parent) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  parent.append(node);
+  return node;
+}
+const tasks = guide.phases.flatMap((phase,p) => phase.steps.map((step,i) => ({...step,p,i})));
+// Markdown subset. Only create known elements; never interpret input as HTML.
+function inline(parent, text) {
+  const token = /`([^`]+)`|\*\*([^*]+)\*\*|\*([^*]+)\*|(!?)\[([^\]\[]+)\]\(([^()\s]+)\)/g;
+  let start = 0;
+  for (const match of text.matchAll(token)) {
+    parent.append(text.slice(start,match.index));
+    const [raw,code,bold,italic,image,label,href] = match;
+    if (code) element('code',code,parent);
+    else if (bold) element('strong',bold,parent);
+    else if (italic) element('em',italic,parent);
+    else {
+      let url;
+      try { if (!image && /^https:\/\//i.test(href)) url = new URL(href); } catch {}
+      if (url && !url.username && !url.password) {
+        const link = element('a',label,parent);
+        link.href = url.href;
+        link.rel = 'noreferrer noopener';
+      } else parent.append(raw);
+    }
+    start = match.index + raw.length;
+  }
+  parent.append(text.slice(start));
+}
+function preview(text) {
+  const root = $('preview');
+  root.replaceChildren();
+  let list, fence;
+  for (const line of text.split('\n')) {
+    if (/^```/.test(line)) {
+      fence = fence ? null : element('code','',element('pre','',root));
+      list = null;
+    } else if (fence) fence.append(line+'\n');
+    else {
+      const item = line.match(/^\s*([-*+]|\d+\.)\s+(.+)/);
+      if (item) {
+        const tag = item[1].endsWith('.') ? 'ol' : 'ul';
+        if (list?.localName !== tag) list = element(tag,'',root);
+        inline(element('li','',list),item[2]);
+      } else {
+        list = null;
+        if (!line.trim()) continue;
+        const heading = line.match(/^(#{1,6})\s+(.+)/);
+        const tag = heading ? 'h'+Math.min(6,heading[1].length+2) : line.startsWith('> ') ? 'blockquote' : 'p';
+        inline(element(tag,'',root),heading ? heading[2] : line.replace(/^> /,''));
+      }
+    }
+  }
+  percent();
+}
+const noteKey = 'guide:notes:'+guide.id;
+const notes = $('notes');
+function noteState(ok) {
+  $('noteStatus').classList.toggle('error',!ok);
+  $('noteStatus').textContent = ok ? (notes.value ? 'Saved in this browser.' : 'Ready for notes.')
+    : 'Unsaved. Browser storage unavailable. Copy your notes before refreshing.';
+}
+try {
+  notes.value = localStorage.getItem(noteKey) || '';
+  noteState(true);
+} catch { noteState(false); }
+notes.oninput = () => {
+  try {
+    localStorage.setItem(noteKey,notes.value);
+    noteState(localStorage.getItem(noteKey) === notes.value);
+  } catch { noteState(false); }
+  preview(notes.value);
+};
+preview(notes.value);
+const panel = document.querySelector('aside');
+const key = `guide_${guide.id}=`;
+const boxes = new Map(), headings = [];
+let current, done = new Set();
+
+function read() {
+  return document.cookie.split(/;\s*/).find(pair => pair.startsWith(key))?.slice(key.length);
+}
+function warning() {
+  $('save').hidden = false;
+  $('save').textContent = 'Progress may be lost. Allow cookies and use the local HTTP preview.';
+}
+try {
+  if (location.protocol === 'file:' || !navigator.cookieEnabled) warning();
+  done = new Set((read() || '').split('.').filter(Boolean));
+} catch { warning(); }
+
+function refresh() {
+  let total = 0;
+  guide.phases.forEach(({title,steps},p) => {
+    const n = steps.filter(step => done.has(step.id)).length;
+    total += n;
+    headings[p].textContent = $('phase').options[p].text = `${p+1}. ${title} · ${n}/${steps.length}`;
+  });
+  $('count').textContent = `Checklist ${total}/${tasks.length}`;
+  $('complete').checked = done.has(current.id);
+  for (const [id,box] of boxes) box.checked = done.has(id);
+}
+function toggle(id, checked) {
+  if (checked) done.add(id); else done.delete(id);
+  const value = tasks.filter(t => done.has(t.id)).map(t => t.id).join('.') || '-';
+  try {
+    document.cookie = `${key}${value}; Max-Age=31536000; Path=/; SameSite=Strict`;
+    if (read() !== value) warning();
+    else $('save').hidden = true;
+  } catch { warning(); }
+  refresh();
+}
+guide.phases.forEach(({title,steps},p) => {
+  $('phase').add(new Option(title,p));
+  headings.push(element('h3',title,$('items')));
+  steps.forEach(({id,title},i) => {
+    const row = element('div','',$('items'));
+    row.className = 'item';
+    const box = element('input','',row);
+    box.type = 'checkbox';
+    box.setAttribute('aria-label',title);
+    box.onchange = () => toggle(id,box.checked);
+    boxes.set(id,box);
+    const link = element('a',`${p+1}.${i+1}  ${title}`,row);
+    link.href = '#'+id;
+    link.onclick = () => { if (current.id === id) scrollTo(0,0); };
+  });
+});
+element('p','Only completed step IDs are saved in a browser cookie for up to one year.',$('items'));
+$('complete').onchange = e => toggle(current.id,e.target.checked);
+$('phase').onchange = e => location.hash = guide.phases[e.target.value].steps[0].id;
+$('jump').onchange = e => location.hash = e.target.value;
+
+function percent() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const n = max <= 0 ? 100 : Math.min(100,Math.max(0,Math.round(scrollY/max*100)));
+  $('scroll').value = n;
+  $('read').textContent = `${n}% scrolled`;
+}
+function render() {
+  current = tasks.find(t => t.id === location.hash.slice(1)) || tasks[0];
+  const {p,i,id,title,goal,actions,verify,recovery} = current;
+  const phase = guide.phases[p];
+  document.title = `${title} · ${guide.title}`;
+  $('phase').value = p;
+  $('jump').replaceChildren();
+  phase.steps.forEach((s,j) => $('jump').add(new Option(`${p+1}.${j+1}  ${s.title}`,s.id)));
+  $('jump').value = id;
+  $('position').textContent = `${guide.title} · Phase ${p+1} / ${phase.title} · Step ${i+1} of ${phase.steps.length}`;
+  $('title').textContent = title;
+  const article = document.querySelector('article');
+  article.replaceChildren();
+  element('strong',current.interface,article);
+  element('p',goal,article);
+  element('h2','What to do',article);
+  const list = element('ol','',article);
+  for (const action of actions) {
+    const item = element('li',action.text,list);
+    if (action.code) element('code',action.code,element('pre','',item));
+  }
+  const check = element('section','',article);
+  check.className = 'check';
+  element('h2','Check the result',check);
+  element('p',verify,check);
+  element('h2','If it fails',article);
+  element('p',recovery,article);
+  for (const link of document.querySelectorAll('.item a')) {
+    if (link.hash === '#'+id) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  const foot = document.querySelector('.bottom'), index = tasks.indexOf(current);
+  foot.replaceChildren();
+  for (const delta of [-1,1]) {
+    const next = tasks[index+delta];
+    if (!next) continue;
+    const a = element('a',delta < 0 ? '← Previous' : `Next: ${next.title} →`,foot);
+    a.rel = delta < 0 ? 'prev' : 'next';
+    a.href = '#'+next.id;
+  }
+  refresh();
+  if (getComputedStyle(panel).position === 'sticky') {
+    const active = boxes.get(id).parentElement;
+    panel.scrollTop = active.offsetTop - panel.clientHeight/2;
+  }
+  scrollTo(0,0);
+  requestAnimationFrame(percent);
+}
+history.scrollRestoration = 'manual';
+addEventListener('hashchange',() => {render(); $('title').focus({preventScroll:true});});
+addEventListener('scroll',percent,{passive:true});
+addEventListener('resize',percent);
+new ResizeObserver(([entry]) => {
+  document.documentElement.style.setProperty('--bar',entry.target.offsetHeight+'px');
+  percent();
+}).observe(document.querySelector('header'));
+render();
+</script></body></html>
